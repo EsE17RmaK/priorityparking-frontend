@@ -13,7 +13,7 @@
         <div class="user-profile">
             <span class="avatar">JP</span>
             <span class="user-name" id="userNameLabel">Estudiante</span>
-            <button id="btnCerrarSesion" class="btn-logout">Salir</button>
+            <button id="btnCerrarSesion" class="btn-logout" type="button">Salir</button>
         </div>
     </header>
 
@@ -37,8 +37,8 @@
 
             <div class="reservas-card">
                 <div class="tabs-header">
-                    <button class="tab-btn active" id="tabProximas">Próximas</button>
-                    <button class="tab-btn" id="tabAnteriores">Anteriores</button>
+                    <button class="tab-btn active" id="tabProximas" type="button">Próximas</button>
+                    <button class="tab-btn" id="tabAnteriores" type="button">Anteriores</button>
                 </div>
 
                 <div id="listaReservasContainer">
@@ -46,6 +46,21 @@
                 </div>
             </div>
         </main>
+    </div>
+
+    <div id="modalQrMisReservas" class="modal-qr-overlay">
+        <div class="modal-qr-card">
+            <h3 class="modal-qr-title">Pase de Acceso QR</h3>
+            <p class="modal-qr-subtitle">Muéstralo en garita al momento de ingresar:</p>
+            <img id="imgQrReserva" src="" alt="Código QR de reserva" class="modal-qr-img" />
+            <div class="modal-qr-details">
+                <p><strong>Sede:</strong> Lima Centro (Aforo General)</p>
+                <p><strong>Fecha:</strong> <span id="lblQrFecha">--</span></p>
+                <p><strong>Hora:</strong> <span id="lblQrHora">--</span></p>
+                <p><strong>Estado:</strong> <span id="lblQrEstado">--</span></p>
+            </div>
+            <button type="button" id="btnCerrarModalQr" class="btn-cerrar-qr">Cerrar</button>
+        </div>
     </div>
 
     <script src="js/mis-reservas.js"></script>
