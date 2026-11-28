@@ -4,20 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard del Estudiante - ParkingU</title>
-    <link rel="stylesheet" href="css/dashboard.css?v=2">
+    <link rel="stylesheet" href="css/dashboard.css?v=3">
 </head>
 <body>
     <header class="top-nav">
-        <div class="logo">ParkingU</div>
+        <div class="nav-left">
+            <button id="btnToggleSidebar" type="button" class="btn-hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebarMenu">
+                ☰
+            </button>
+            <div class="logo">ParkingU</div>
+        </div>
         <div class="user-profile">
             <span class="avatar" id="avatarUsuario">ES</span>
-            <span class="user-name" id="userNameLabel">Estudiante</span>
+            <div class="user-meta">
+                <span class="user-name" id="userNameLabel">Estudiante</span>
+                <span class="user-code-badge" id="userCodeBadge"></span>
+            </div>
             <button id="btnCerrarSesion" type="button" class="btn-logout">Salir</button>
         </div>
     </header>
 
     <div class="layout-container">
-        <aside class="sidebar">
+        <aside class="sidebar" id="sidebarMenu">
             <nav>
                 <a href="dashboard.html" class="nav-item active">Dashboard</a>
                 <a href="reserva.html" class="nav-item">Nueva reserva</a>
@@ -60,6 +68,6 @@
         </main>
     </div>
 
-    <script src="js/dashboard.js?v=2"></script>
+    <script src="js/dashboard.js?v=3"></script>
 </body>
 </html>

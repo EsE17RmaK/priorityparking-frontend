@@ -4,12 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel de Garita - PriorityParking</title>
-    <link rel="stylesheet" href="css/garita.css?v=6">
+    <link rel="stylesheet" href="css/garita.css?v=7">
 </head>
 <body>
     <div class="container">
         <header class="garita-header">
-            <h2>👮 Control de Garita - Sede Lima Centro</h2>
+            <div class="garita-brand">
+                <h2>👮 Control de Garita - Sede Lima Centro</h2>
+                <div class="operador-info">
+                    <span class="avatar-garita" id="avatarGarita">GA</span>
+                    <span class="operador-nombre" id="garitaOperadorLabel">Operador</span>
+                    <span class="badge-rol-garita" id="garitaRolLabel">GARITA</span>
+                </div>
+            </div>
             <div class="header-actions">
                 <div class="submenu-container">
                     <button id="btnSubmenuCapacidad" type="button" class="btn-warning btn-sm" aria-expanded="false" aria-controls="menuCapacidadGarita">
@@ -32,25 +39,25 @@
 
         <!-- RESUMEN DE AFORO EN TIEMPO REAL -->
         <section class="kpi-row" aria-label="Indicadores de aforo">
+            <div class="kpi-box kpi-green kpi-destacado">
+                <span class="kpi-title">Disponibles Hoy</span>
+                <strong class="kpi-val" id="garitaDisponibles">--</strong>
+            </div>
+            <div class="kpi-box kpi-red kpi-destacado">
+                <span class="kpi-title">Ocupados Planta</span>
+                <strong class="kpi-val" id="garitaOcupados">--</strong>
+            </div>
             <div class="kpi-box">
                 <span class="kpi-title">Aforo Mensual</span>
                 <strong class="kpi-val" id="garitaCapacidad">--</strong>
-            </div>
-            <div class="kpi-box kpi-red">
-                <span class="kpi-title">Ocupados Planta</span>
-                <strong class="kpi-val" id="garitaOcupados">--</strong>
             </div>
             <div class="kpi-box kpi-amber">
                 <span class="kpi-title">Esperados Hoy</span>
                 <strong class="kpi-val" id="garitaEsperados">--</strong>
             </div>
-            <div class="kpi-box kpi-gray">
+            <div class="kpi-box kpi-gray kpi-span-full">
                 <span class="kpi-title">Restados por Garita</span>
                 <strong class="kpi-val" id="garitaBloqueados">--</strong>
-            </div>
-            <div class="kpi-box kpi-green">
-                <span class="kpi-title">Disponibles Hoy</span>
-                <strong class="kpi-val" id="garitaDisponibles">--</strong>
             </div>
         </section>
 
@@ -119,6 +126,6 @@
         </div>
     </div>
 
-    <script src="js/garita.js?v=6"></script>
+    <script src="js/garita.js?v=7"></script>
 </body>
 </html>

@@ -4,20 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel Administrador - ParkingU</title>
-    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/admin.css?v=6">
 </head>
 <body>
     <header class="top-nav">
-        <div class="logo">ParkingU <span class="badge-role">ADMIN</span></div>
+        <div class="nav-left">
+            <button id="btnToggleSidebarAdmin" type="button" class="btn-hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebarAdmin">
+                ☰
+            </button>
+            <div class="logo">ParkingU <span class="badge-role">ADMIN</span></div>
+        </div>
         <div class="user-profile">
             <span class="avatar" id="avatarAdmin">AD</span>
             <span class="user-name" id="adminNameLabel">Administrador</span>
-            <button id="btnCerrarSesion" class="btn-logout">Salir</button>
+            <button id="btnCerrarSesion" class="btn-logout" type="button">Salir</button>
         </div>
     </header>
 
     <div class="layout-container">
-        <aside class="sidebar">
+        <aside class="sidebar" id="sidebarAdmin">
             <div class="sidebar-group">GESTIÓN</div>
             <nav>
                 <a href="#seccion-dashboard" class="nav-item active" data-tab="seccion-dashboard">Dashboard (Aforo)</a>
@@ -33,27 +38,27 @@
             <section id="seccion-dashboard" class="admin-section">
                 <div class="cards-grid">
                     <div class="card">
-                        <span class="card-label">Aforo Mensual Configurado</span>
+                        <span class="card-label">Aforo Mensual</span>
                         <div class="card-metric" id="kpiCapacidadMensual">--</div>
                         <span class="card-badge badge-blue" id="kpiMesVigente">Mes vigente</span>
                     </div>
                     <div class="card">
-                        <span class="card-label">Ocupados en Planta</span>
+                        <span class="card-label">Ocupados Planta</span>
                         <div class="card-metric" id="kpiOcupados">--</div>
                         <span class="card-badge badge-red">Vehículos dentro</span>
                     </div>
                     <div class="card">
-                        <span class="card-label">Reservas Esperadas Hoy</span>
+                        <span class="card-label">Esperados Hoy</span>
                         <div class="card-metric" id="kpiReservasHoy">--</div>
-                        <span class="card-badge badge-amber">Pendientes de ingreso</span>
+                        <span class="card-badge badge-amber">Pendientes ingreso</span>
                     </div>
                     <div class="card">
-                        <span class="card-label">Bloqueados por Garita Hoy</span>
+                        <span class="card-label">Bloqueados Garita</span>
                         <div class="card-metric" id="kpiBloqueadosHoy">--</div>
                         <span class="card-badge badge-gray" id="kpiMotivoBloqueo">Sin bloqueos</span>
                     </div>
                     <div class="card">
-                        <span class="card-label">Disponibles Reales Hoy</span>
+                        <span class="card-label">Disponibles Hoy</span>
                         <div class="card-metric" id="kpiDisponiblesHoy">--</div>
                         <span class="card-badge badge-green">Cupos libres</span>
                     </div>
@@ -92,7 +97,7 @@
                 <!-- CONFIGURACIÓN DE AFORO MENSUAL -->
                 <div class="section-card">
                     <h2 class="section-title">Configurar Capacidad de Aforo Mensual</h2>
-                    <p class="section-desc">Define el número total de espacios habilitados para el mes en curso. Las variaciones diarias por contingencia las gestiona Garita.</p>
+                    <p class="section-desc">Define el número total de espacios habilitados para el mes en curso.</p>
 
                     <div id="alertaAforo" class="alert hidden"></div>
 
@@ -105,7 +110,7 @@
                             <label for="inputCapacidadMensual">Capacidad Total de Espacios</label>
                             <input type="number" id="inputCapacidadMensual" name="capacidadMensual" min="1" max="1000" required>
                         </div>
-                        <div class="form-group form-action">
+                        <div class="form-group form-action form-full">
                             <button type="submit" id="btnGuardarAforo" class="btn-primary">Actualizar Aforo Mensual</button>
                         </div>
                     </form>
@@ -137,9 +142,9 @@
                         <span class="card-badge badge-green">Activos al día</span>
                     </div>
                     <div class="card">
-                        <span class="card-label">No Aptos (Deuda/Inactivo)</span>
+                        <span class="card-label">No Aptos</span>
                         <div class="card-metric" id="statNoAptos">0</div>
-                        <span class="card-badge badge-red">Bloqueados</span>
+                        <span class="card-badge badge-red">Deuda/Inactivo</span>
                     </div>
                     <div class="card">
                         <span class="card-label">Quinto Superior (Alta)</span>
@@ -226,6 +231,6 @@
         </main>
     </div>
 
-    <script src="js/admin.js?v=4"></script>
+    <script src="js/admin.js?v=6"></script>
 </body>
 </html>

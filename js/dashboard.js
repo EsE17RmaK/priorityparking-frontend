@@ -2,20 +2,59 @@ const API_URL = (window.location.hostname === 'localhost' || window.location.hos
     ? 'http://localhost:3000/api'
     : 'https://priorityparking-mvp-production.up.railway.app/api';
 
+function aplicarIdentidadAlumno(codigoAlumno, nombreCompleto) {
+    const nombreLimpio = (nombreCompleto || '').trim();
+    const codigoLimpio = (codigoAlumno || '').trim().toUpperCase();
+    const textoPrincipal = nombreLimpio || codigoLimpio || 'Estudiante';
+
+    const userNameEl = document.getElementById('userNameLabel');
+    const codeBadgeEl = document.getElementById('userCodeBadge');
+    const saludoEl = document.getElementById('nombreCorto');
+    const avatarEl = document.getElementById('avatarUsuario');
+
+    if (userNameEl) userNameEl.textContent = textoPrincipal;
+    if (codeBadgeEl) codeBadgeEl.textContent = nombreLimpio && codigoLimpio ? codigoLimpio : '';
+    if (saludoEl) {
+        const primerNombre = nombreLimpio ? nombreLimpio.split(/\s+/)[0] : codigoLimpio;
+        saludoEl.textContent = nombreLimpio ? `${primerNombre} (${codigoLimpio})` : codigoLimpio;
+    }
+    if (avatarEl) {
+        const iniciales = nombreLimpio
+            ? nombreLimpio.split(/\s+/).slice(0, 2).map(p => p[0]).join('').toUpperCase()
+            : codigoLimpio.slice(0, 2).toUpperCase();
+        avatarEl.textContent = iniciales || 'ES';
+    }
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
     const token = sessionStorage.getItem('tokenSession');
     const codigoAlumno = sessionStorage.getItem('alumnoLogueado');
+    const nombreGuardado = sessionStorage.getItem('nombreAlumnoLogueado');
 
     if (!token) {
         window.location.href = 'login.html';
         return;
     }
 
+    // Menú hamburguesa móvil (☰)
+    const btnHamburger = document.getElementById('btnToggleSidebar');
+    const sidebarMenu = document.getElementById('sidebarMenu');
+
+    btnHamburger?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const abierto = sidebarMenu.classList.toggle('sidebar-open');
+        btnHamburger.setAttribute('aria-expanded', String(abierto));
+    });
+
+    document.addEventListener('click', (e) => {
+        if (sidebarMenu?.classList.contains('sidebar-open') && !e.target.closest('#sidebarMenu') && !e.target.closest('#btnToggleSidebar')) {
+            sidebarMenu.classList.remove('sidebar-open');
+            btnHamburger?.setAttribute('aria-expanded', 'false');
+        }
+    });
+
     if (codigoAlumno) {
-        document.getElementById('userNameLabel').textContent = codigoAlumno;
-        document.getElementById('nombreCorto').textContent = codigoAlumno;
-        const avatar = document.getElementById('avatarUsuario');
-        if (avatar) avatar.textContent = codigoAlumno.slice(0, 2).toUpperCase();
+        aplicarIdentidadAlumno(codigoAlumno, nombreGuardado);
     }
 
     await Promise.all([
@@ -64,6 +103,11 @@ async function cargarProximaReservaYPenalizacion(token, codigoAlumno) {
         const reservas = Array.isArray(payload) ? payload : (payload.reservas || []);
         const penalizacion = Array.isArray(payload) ? null : payload.penalizacionActiva;
         const totalPenalizaciones = Array.isArray(payload) ? 0 : (payload.totalPenalizaciones ?? 0);
+
+        if (!Array.isArray(payload) && payload.nombreCompleto) {
+            sessionStorage.setItem('nombreAlumnoLogueado', payload.nombreCompleto);
+            aplicarIdentidadAlumno(codigoAlumno, payload.nombreCompleto);
+        }
 
         const activa = reservas.find(r => ['PENDIENTE', 'EN_CURSO'].includes(r.estado_reserva));
         if (activa) {
