@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         renderizar();
     });
 
-    function renderizar() {
+function renderizar() {
         const hoyLima = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Lima' });
 
         const filtradas = todasLasReservas.filter(r => {
@@ -70,10 +70,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             return;
         }
 
-        container.innerHTML = filtradas.map(r => {
+        container.innerHTML = filtradas.map((r, idx) => {
             const fecha = String(r.fecha_reserva || '').split('T')[0];
             const hora = String(r.hora_llegada_programada || '').substring(0, 5);
             const estado = r.estado_reserva || 'PENDIENTE';
+            const tieneQr = Boolean(r.qr_code) && ['PENDIENTE', 'EN_CURSO', 'COMPLETADA'].includes(estado);
 
             let badgeClass = 'badge-pendiente';
             if (estado === 'COMPLETADA' || estado === 'EN_CURSO' || estado === 'FINALIZADA') {
@@ -88,13 +89,35 @@ document.addEventListener('DOMContentLoaded', async () => {
                         <strong>${fecha} · ${hora} · Aforo General</strong><br>
                         <span class="badge-estado ${badgeClass}">${estado}</span>
                     </div>
-                    <div>
+                    <div class="reserva-acciones">
+                        ${tieneQr ? `<button type="button" class="btn-qr" onclick="verQrReserva(${r.id_reserva})">Ver QR</button>` : ''}
                         ${estado === 'PENDIENTE' ? `<button type="button" class="btn-cancel" onclick="cancelarReserva('${fecha}')">Cancelar</button>` : ''}
                     </div>
                 </div>
             `;
         }).join('');
     }
+
+    window.verQrReserva = (idReserva) => {
+        const reserva = todasLasReservas.find(item => Number(item.id_reserva) === Number(idReserva));
+        if (!reserva || !reserva.qr_code) {
+            alert('Esta reserva ya no tiene un código QR activo.');
+            return;
+        }
+
+        const fecha = String(reserva.fecha_reserva || '').split('T')[0];
+        const hora = String(reserva.hora_llegada_programada || '').substring(0, 5);
+
+        document.getElementById('imgQrReserva').src = reserva.qr_code;
+        document.getElementById('lblQrFecha').textContent = fecha;
+        document.getElementById('lblQrHora').textContent = hora;
+        document.getElementById('lblQrEstado').textContent = reserva.estado_reserva || 'PENDIENTE';
+        document.getElementById('modalQrMisReservas').style.display = 'flex';
+    };
+
+    document.getElementById('btnCerrarModalQr')?.addEventListener('click', () => {
+        document.getElementById('modalQrMisReservas').style.display = 'none';
+    });
 
     window.cancelarReserva = async (fecha) => {
         if (!confirm(`¿Deseas cancelar la reserva del ${fecha}?`)) return;
