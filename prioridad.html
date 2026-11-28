@@ -4,21 +4,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mi Prioridad - ParkingU</title>
-    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/dashboard.css?v=3">
     <link rel="stylesheet" href="css/prioridad.css">
 </head>
 <body>
     <header class="top-nav">
-        <div class="logo">ParkingU</div>
+        <div class="nav-left">
+            <button id="btnToggleSidebar" type="button" class="btn-hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebarMenu">
+                ☰
+            </button>
+            <div class="logo">ParkingU</div>
+        </div>
         <div class="user-profile">
-            <span class="avatar">JP</span>
-            <span class="user-name" id="userNameLabel">Estudiante</span>
-            <button id="btnCerrarSesion" class="btn-logout">Salir</button>
+            <span class="avatar" id="avatarUsuario">ES</span>
+            <div class="user-meta">
+                <span class="user-name" id="userNameLabel">Estudiante</span>
+                <span class="user-code-badge" id="userCodeBadge"></span>
+            </div>
+            <button id="btnCerrarSesion" class="btn-logout" type="button">Salir</button>
         </div>
     </header>
 
     <div class="layout-container">
-        <aside class="sidebar">
+        <aside class="sidebar" id="sidebarMenu">
             <nav>
                 <a href="dashboard.html" class="nav-item">Dashboard</a>
                 <a href="reserva.html" class="nav-item">Nueva reserva</a>
@@ -82,6 +90,6 @@
         </main>
     </div>
 
-    <script src="js/prioridad.js"></script>
+    <script src="js/prioridad.js?v=3"></script>
 </body>
 </html>

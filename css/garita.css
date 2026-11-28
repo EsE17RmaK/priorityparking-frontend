@@ -11,36 +11,91 @@ body {
 }
 
 .container {
-    max-width: 820px;
+    max-width: 860px;
     background: #2d3748;
-    margin: 20px auto;
-    padding: 28px;
+    margin: 12px auto;
+    padding: 24px;
     border-radius: 12px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
 }
 
-/* Cabecera y submenú operativo */
+/* Cabecera, identidad del operador y submenú */
 .garita-header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     border-bottom: 2px solid #4a5568;
-    padding-bottom: 12px;
+    padding-bottom: 14px;
     margin-bottom: 20px;
-    gap: 15px;
+    gap: 14px;
     flex-wrap: wrap;
+}
+
+.garita-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
 .garita-header h2 {
     color: #63b3ed;
     margin: 0;
-    font-size: 23px;
+    font-size: 22px;
+    line-height: 1.25;
+}
+
+.operador-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #1a202c;
+    border: 1px solid #4a5568;
+    padding: 5px 10px;
+    border-radius: 999px;
+    width: fit-content;
+    max-width: 100%;
+}
+
+.avatar-garita {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #2b6cb0;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.operador-nombre {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e2e8f0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.badge-rol-garita {
+    background: rgba(56, 161, 105, 0.2);
+    color: #68d391;
+    border: 1px solid rgba(104, 211, 145, 0.45);
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    letter-spacing: 0.4px;
+    flex-shrink: 0;
 }
 
 .header-actions {
     display: flex;
     align-items: center;
     gap: 10px;
+    flex-wrap: wrap;
 }
 
 .submenu-container {
@@ -106,9 +161,9 @@ button:hover {
 
 .btn-logout {
     width: auto;
-    padding: 8px 16px;
+    padding: 8px 14px;
     background: #e53e3e;
-    font-size: 14px;
+    font-size: 13.5px;
 }
 
 .btn-logout:hover {
@@ -175,13 +230,14 @@ button:hover {
 label {
     display: block;
     font-weight: bold;
-    margin-bottom: 5px;
+    margin-bottom: 6px;
     color: #cbd5e0;
+    font-size: 14px;
 }
 
 input {
     width: 100%;
-    padding: 10px;
+    padding: 11px 12px;
     background: #4a5568;
     border: 1px solid #718096;
     border-radius: 6px;
@@ -228,10 +284,11 @@ input {
 /* Alertas */
 .alert {
     padding: 12px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
     border-radius: 6px;
     font-weight: bold;
     text-align: center;
+    font-size: 14px;
 }
 
 .error {
@@ -249,14 +306,14 @@ input {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 10px;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
 }
 
 .kpi-box {
     background: #1a202c;
     border: 1px solid #4a5568;
     border-radius: 8px;
-    padding: 12px;
+    padding: 12px 10px;
     text-align: center;
 }
 
@@ -270,6 +327,7 @@ input {
 .kpi-val {
     font-size: 22px;
     color: #ffffff;
+    line-height: 1.1;
 }
 
 .kpi-red { border-color: #e53e3e; }
@@ -292,8 +350,9 @@ input {
 .panel-box h3 {
     color: #90cdf4;
     border-bottom: 1px solid #4a5568;
-    padding-bottom: 6px;
+    padding-bottom: 8px;
     margin-top: 0;
+    font-size: 17px;
 }
 
 .panel-sub {
@@ -301,6 +360,7 @@ input {
     color: #a0aec0;
     margin-top: 6px;
     margin-bottom: 14px;
+    line-height: 1.4;
 }
 
 .acciones-puerta {
@@ -314,12 +374,14 @@ input {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
     margin-top: 10px;
 }
 
 .monitor-header h3 {
     color: #90cdf4;
     margin: 0;
+    font-size: 17px;
 }
 
 .lista-operativa {
@@ -336,8 +398,31 @@ input {
     background: #1a202c;
     border: 1px solid #4a5568;
     border-radius: 8px;
-    padding: 12px 16px;
+    padding: 12px 14px;
     gap: 12px;
+    flex-wrap: wrap;
+}
+
+.fila-reserva-info {
+    flex: 1 1 220px;
+    min-width: 0;
+}
+
+.fila-reserva-info strong {
+    display: block;
+    font-size: 14.5px;
+    word-break: break-word;
+}
+
+.fila-reserva-sub {
+    font-size: 12.5px;
+    margin-top: 3px;
+}
+
+.fila-reserva-acciones {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     flex-wrap: wrap;
 }
 
@@ -355,11 +440,12 @@ input {
 }
 
 .badge-estado {
-    font-size: 12px;
+    font-size: 11px;
     font-weight: bold;
-    padding: 3px 8px;
+    padding: 4px 8px;
     border-radius: 4px;
     text-transform: uppercase;
+    letter-spacing: 0.3px;
 }
 
 .badge-dentro {
@@ -444,15 +530,134 @@ input {
     display: none !important;
 }
 
-@media (max-width: 768px) {
-    .kpi-row,
-    .acciones-puerta,
-    .modal-footer {
-        grid-template-columns: 1fr;
+/* Responsive móvil real (<= 680px) */
+@media (max-width: 680px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        margin: 0 auto;
+        padding: 16px 14px;
+        border-radius: 10px;
+    }
+
+    .garita-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .garita-header h2 {
+        font-size: 18px;
+    }
+
+    .header-actions {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        width: 100%;
+        gap: 8px;
+    }
+
+    .submenu-container,
+    #btnSubmenuCapacidad {
+        width: 100%;
+    }
+
+    .submenu-dropdown {
+        left: 0;
+        right: auto;
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* Cuadrícula compacta de 2 columnas para no hacer scroll infinito */
+    .kpi-row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        margin-bottom: 16px;
+    }
+
+    .kpi-box {
+        padding: 10px 8px;
+    }
+
+    .kpi-val {
+        font-size: 20px;
+    }
+
+    .kpi-span-full {
+        grid-column: 1 / -1;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 9px 14px;
+        text-align: left;
+    }
+
+    .kpi-span-full .kpi-title {
+        margin-bottom: 0;
+        font-size: 12.5px;
+    }
+
+    .kpi-span-full .kpi-val {
+        font-size: 18px;
+    }
+
+    .panel-box {
+        padding: 14px;
     }
 
     .input-qr-row {
         flex-direction: column;
         align-items: stretch;
+        gap: 8px;
+    }
+
+    .btn-qr {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .acciones-puerta {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .acciones-puerta button {
+        min-height: 46px;
+        font-size: 14.5px;
+    }
+
+    .monitor-header {
+        flex-wrap: wrap;
+    }
+
+    .monitor-header h3 {
+        font-size: 15.5px;
+    }
+
+    .fila-reserva {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .fila-reserva-acciones {
+        justify-content: space-between;
+        width: 100%;
+        padding-top: 8px;
+        border-top: 1px solid #2d3748;
+    }
+
+    .fila-reserva-acciones .btn-sm {
+        flex: 1 1 auto;
+        text-align: center;
+        min-height: 38px;
+    }
+
+    .modal-footer {
+        grid-template-columns: 1fr;
     }
 }

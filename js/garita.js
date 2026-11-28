@@ -5,14 +5,53 @@ const API_URL = (window.location.hostname === 'localhost' || window.location.hos
 let streamCamaraQr = null;
 let timerLecturaQr = null;
 
+function decodificarPayloadJwt(token) {
+    try {
+        const base64Url = token.split('.')[1];
+        if (!base64Url) return null;
+        const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+        const jsonPayload = decodeURIComponent(
+            atob(base64)
+                .split('')
+                .map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
+                .join('')
+        );
+        return JSON.parse(jsonPayload);
+    } catch (_) {
+        return null;
+    }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     const operador = sessionStorage.getItem('operadorLogueado');
     const rol = sessionStorage.getItem('rolUsuario');
+    const token = sessionStorage.getItem('tokenSession');
 
     if (!operador || rol !== 'GARITA') {
         alert('Acceso restringido. Solo personal de seguridad autorizado.');
         window.location.href = 'login-garita.html';
         return;
+    }
+
+    const payload = token ? decodificarPayloadJwt(token) : null;
+    const nombreVisible = (payload?.nombreCompleto || payload?.username || operador).trim();
+    const rolVisible = (payload?.rol || rol || 'GARITA').toUpperCase();
+
+    const elNombre = document.getElementById('garitaOperadorLabel');
+    const elRol = document.getElementById('garitaRolLabel');
+    const elAvatar = document.getElementById('avatarGarita');
+
+    if (elNombre) elNombre.textContent = nombreVisible;
+    if (elRol) elRol.textContent = rolVisible;
+    if (elAvatar) {
+        const iniciales = nombreVisible
+            .split(/[\s-_]+/)
+            .filter(Boolean)
+            .slice(0, 2)
+            .map(p => p[0])
+            .join('')
+            .toUpperCase() || 'GA';
+        elAvatar.textContent = iniciales;
     }
 
     // Submenú y modal de ajuste de capacidad
@@ -286,11 +325,13 @@ async function cargarMonitorOperativo() {
             row.className = `fila-reserva ${enPlanta ? 'en-planta' : (vencida ? 'tolerancia-vencida' : 'pendiente')}`;
 
             const info = document.createElement('div');
+            info.className = 'fila-reserva-info';
+
             const titulo = document.createElement('strong');
             titulo.textContent = `${item.codigo_alumno}${item.nombre_completo ? ' — ' + item.nombre_completo : ''}`;
 
             const sub = document.createElement('div');
-            sub.style.fontSize = '13px';
+            sub.className = 'fila-reserva-sub';
             sub.style.color = vencida ? '#feb2b2' : '#a0aec0';
             const hora = item.hora_llegada_programada ? String(item.hora_llegada_programada).slice(0, 5) : '--:--';
             sub.textContent = vencida
@@ -300,10 +341,7 @@ async function cargarMonitorOperativo() {
             info.append(titulo, sub);
 
             const acciones = document.createElement('div');
-            acciones.style.display = 'flex';
-            acciones.style.alignItems = 'center';
-            acciones.style.gap = '10px';
-            acciones.style.flexWrap = 'wrap';
+            acciones.className = 'fila-reserva-acciones';
 
             const badge = document.createElement('span');
             if (enPlanta) {

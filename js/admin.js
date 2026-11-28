@@ -23,6 +23,13 @@ function mostrarAlerta(elemento, mensaje, tipo) {
     elemento.classList.remove('hidden');
 }
 
+function cerrarSidebarAdminMovil() {
+    const sidebar = document.getElementById('sidebarAdmin');
+    const btn = document.getElementById('btnToggleSidebarAdmin');
+    sidebar?.classList.remove('sidebar-open');
+    btn?.setAttribute('aria-expanded', 'false');
+}
+
 function activarPestana(targetId, token) {
     const link = document.querySelector(`.nav-item[data-tab="${targetId}"]`);
     const seccion = document.getElementById(targetId);
@@ -38,6 +45,8 @@ function activarPestana(targetId, token) {
     if (tituloEl && TITULOS_VISTAS[targetId]) {
         tituloEl.innerText = TITULOS_VISTAS[targetId];
     }
+
+    cerrarSidebarAdminMovil();
 
     if (targetId === 'seccion-dashboard') cargarEstadoAforo(token);
     if (targetId === 'seccion-garitas') cargarOperadoresGarita(token);
@@ -144,6 +153,22 @@ document.addEventListener('DOMContentLoaded', () => {
     const nombreAdmin = usuario.nombreCompleto || sessionStorage.getItem('operadorLogueado') || 'Administrador';
     document.getElementById('adminNameLabel').innerText = nombreAdmin;
     document.getElementById('avatarAdmin').innerText = nombreAdmin.substring(0, 2).toUpperCase();
+
+    // Menú hamburguesa móvil (☰)
+    const btnHamburger = document.getElementById('btnToggleSidebarAdmin');
+    const sidebarAdmin = document.getElementById('sidebarAdmin');
+
+    btnHamburger?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const abierto = sidebarAdmin?.classList.toggle('sidebar-open');
+        btnHamburger.setAttribute('aria-expanded', String(Boolean(abierto)));
+    });
+
+    document.addEventListener('click', (e) => {
+        if (sidebarAdmin?.classList.contains('sidebar-open') && !e.target.closest('#sidebarAdmin') && !e.target.closest('#btnToggleSidebarAdmin')) {
+            cerrarSidebarAdminMovil();
+        }
+    });
 
     document.getElementById('btnCerrarSesion').addEventListener('click', () => {
         sessionStorage.clear();
