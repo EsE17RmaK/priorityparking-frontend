@@ -221,12 +221,16 @@ async function refrescarTodoGarita() {
     await Promise.all([cargarAforoGarita(), cargarMonitorOperativo()]);
 }
 
-async function cargarAforoGarita() {
+aasync function cargarAforoGarita() {
     const tokenJWT = sessionStorage.getItem('tokenSession');
     try {
         const res = await fetch(`${API_URL}/admin/aforo`, {
             headers: { 'Authorization': `Bearer ${tokenJWT}` }
         });
+        if (res.status === 503 || res.status === 404) {
+            window.location.href = '404.html';
+            return;
+        }
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'Error al consultar aforo.');
 

@@ -296,6 +296,12 @@ async function cargarEstadoAforo(token) {
         const res = await fetch(`${API_URL}/admin/aforo`, {
             headers: { 'Authorization': `Bearer ${token}` }
         });
+
+        if (res.status === 503 || res.status === 404) {
+            window.location.href = '404.html';
+            return;
+        }
+
         const data = await res.json();
 
         if (!res.ok) throw new Error(data.error || 'Error al cargar estado del aforo.');
