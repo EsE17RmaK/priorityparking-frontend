@@ -77,6 +77,10 @@ async function cargarDisponibilidadHoy(token) {
         const res = await fetch(`${API_URL}/admin/aforo`, {
             headers: { 'Authorization': `Bearer ${token}` }
         });
+        if (res.status === 503 || res.status === 404) {
+            window.location.href = '404.html';
+            return;
+        }
         if (!res.ok) return;
 
         const data = await res.json();

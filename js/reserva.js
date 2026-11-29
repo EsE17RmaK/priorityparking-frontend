@@ -76,6 +76,10 @@ async function cargarDisponibilidadAforo() {
         const res = await fetch(`${API_URL}/admin/aforo${query}`, {
             headers: { 'Authorization': `Bearer ${tokenJWT}` }
         });
+        if (res.status === 503 || res.status === 404) {
+            window.location.href = '404.html';
+            return;
+        }
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'No se pudo consultar la disponibilidad.');
 

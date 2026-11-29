@@ -3,15 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>404 No Encontrado - PriorityParking</title>
+    <title>404 - Servicio No Disponible | PriorityParking</title>
     <link rel="stylesheet" href="css/login.css">
 </head>
 <body>
     <div class="login-card" style="text-align: center;">
-        <div class="logo-title">404</div>
-        <div class="subtitle">Página no encontrada</div>
-        <p style="color: #64748b; margin-bottom: 1.5rem;">La ruta que intentas abrir no existe en PriorityParking.</p>
-        <a href="login.html" style="display: inline-block; padding: 0.75rem 1.5rem; background: #2563eb; color: #fff; text-decoration: none; border-radius: 6px; font-weight: 600;">Volver al Inicio</a>
+        <div class="logo-title" style="color: #dc2626;">404</div>
+        <div style="display: inline-block; background: #fee2e2; color: #b91c1c; font-size: 0.78rem; font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 999px; margin-bottom: 0.85rem;">
+            CIRCUIT BREAKER: OPEN
+        </div>
+        <div class="subtitle">Servicio temporalmente no disponible</div>
+        <p style="color: #64748b; margin-bottom: 1.5rem; font-size: 0.92rem; line-height: 1.5;">
+            El sistema ha superado su límite de capacidad concurrente (35 usuarios) o se encuentra en recuperación automática para proteger la base de datos.
+        </p>
+        <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+            <button type="button" onclick="window.history.length > 1 ? window.history.back() : window.location.href='login.html'" style="padding: 0.75rem 1.25rem; background: #2563eb; color: #fff; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">
+                Reintentar conexión
+            </button>
+            <a href="login.html" style="display: inline-block; padding: 0.75rem 1.25rem; background: #e2e8f0; color: #1e293b; text-decoration: none; border-radius: 6px; font-weight: 600;">
+                Volver al Inicio
+            </a>
+        </div>
     </div>
 </body>
 </html>
