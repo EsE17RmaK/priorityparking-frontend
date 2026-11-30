@@ -221,7 +221,7 @@ async function refrescarTodoGarita() {
     await Promise.all([cargarAforoGarita(), cargarMonitorOperativo()]);
 }
 
-aasync function cargarAforoGarita() {
+async function cargarAforoGarita() {
     const tokenJWT = sessionStorage.getItem('tokenSession');
     try {
         const res = await fetch(`${API_URL}/admin/aforo`, {
